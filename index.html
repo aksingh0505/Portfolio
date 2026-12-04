@@ -155,8 +155,8 @@
           <p class="mb-4 font-mono text-sm text-cyan">Hello, world! I'm</p>
           <h1 class="max-w-4xl text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">Aayush
             Kumar <span class="gradient-text">Singh.</span></h1>
-          <h2 class="mt-6 text-xl font-semibold text-slate-200 sm:text-2xl">Building for the web. <span
-              class="text-slate-500">Learning beyond it.</span></h2>
+          <h2 class="mt-6 text-xl font-semibold text-slate-200 sm:text-2xl">Building for the web. <span id="roleText"
+              class="text-slate-500" aria-live="polite">Learning beyond it.</span></h2>
           <p class="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">I'm a Software Engineering undergraduate
             interested in full-stack development and data-driven applications. I enjoy turning ideas into useful,
             intuitive products with thoughtful code and continuous experimentation.</p>
@@ -191,7 +191,7 @@
               <p class="font-mono text-sm text-cyan">const developer = {</p>
               <div class="space-y-3 py-4 pl-4 font-mono text-sm">
                 <p><span class="text-indigo-300">name:</span> <span class="text-emerald-300">'Aayush Singh'</span>,</p>
-                <p><span class="text-indigo-300">focus:</span> <span class="text-emerald-300">'Data Science and Machine Learning'</span>,</p>
+                <p><span class="text-indigo-300">focus:</span> <span class="text-emerald-300">'Full-stack'</span>,</p>
                 <p><span class="text-indigo-300">curiosity:</span> <span class="text-emerald-300">'Always on'</span>,
                 </p>
                 <p><span class="text-indigo-300">status:</span> <span class="text-emerald-300">'Learning +
@@ -199,7 +199,8 @@
               </div>
               <p class="font-mono text-sm text-cyan">};</p>
               <div class="mt-10 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-slate-500">
-                <span>JAIPUR, IN</span><span>2026 — PRESENT</span></div>
+                <span>JAIPUR, IN</span><span>2026 — PRESENT</span>
+              </div>
             </div>
           </div>
           <p class="mt-4 text-center font-mono text-[11px] tracking-[.2em] text-slate-600">DESIGN · DEVELOP · ITERATE
@@ -440,76 +441,7 @@
     </div>
   </footer>
 
-  <script>
-    // Icons
-    if (window.lucide) lucide.createIcons();
-
-    // Mobile navigation
-    const menuButton = document.getElementById('menuButton');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuButton.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden');
-      menuButton.setAttribute('aria-expanded', String(!isOpen));
-      menuButton.innerHTML = isOpen ? '<i data-lucide="menu" class="h-5 w-5"></i>' : '<i data-lucide="x" class="h-5 w-5"></i>';
-      if (window.lucide) lucide.createIcons();
-    });
-    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
-      if (window.lucide) lucide.createIcons();
-    }));
-
-    // Reveal sections as they enter the viewport
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    // Scroll progress
-    const progress = document.getElementById('scrollProgress');
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
-
-    // Active navigation section
-    const sections = document.querySelectorAll('main section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
-        }
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    sections.forEach(section => sectionObserver.observe(section));
-
-    // Copy email interaction
-    document.getElementById('copyEmail').addEventListener('click', async () => {
-      const email = 'a.ksingh050507@gmail.com';
-      const status = document.getElementById('copyStatus');
-      const label = document.getElementById('emailLabel');
-      try {
-        await navigator.clipboard.writeText(email);
-        label.textContent = 'Email copied';
-        status.textContent = 'Email address copied to clipboard.';
-      } catch (error) {
-        status.textContent = `Email: ${email}`;
-      }
-      setTimeout(() => { label.textContent = 'Copy email'; status.textContent = ''; }, 3000);
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="./app.js" defer></script>
 </body>
 
 </html>
